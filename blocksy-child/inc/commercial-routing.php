@@ -109,6 +109,9 @@ function hu_get_commercial_route_map() {
 		'takeover'        => home_url( '/wordpress-website-uebernehmen/' ),
 		// WordPress-Wartung mit Anfrage-Test (seit 2026-10-24).
 		'maintenance'     => home_url( '/wordpress-wartung/' ),
+		// Laufende Meta-Kampagnen fuer PV-Betriebe (seit 2026-12-12). Kontakt im
+		// eigenen Fokus meta_ads_betreuung, nie ueber den Solar-Marktcheck.
+		'meta_ads_solar'  => home_url( '/meta-ads-solar-betreuung/' ),
 		'technical_seo'   => home_url( '/technisches-seo-wordpress/' ),
 		'agentur_local'   => function_exists( 'nexus_get_page_url' )
 			? nexus_get_page_url( [ 'wordpress-agentur-hannover', 'wordpress-agentur' ], home_url( '/wordpress-agentur-hannover/' ) )

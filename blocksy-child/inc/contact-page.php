@@ -357,6 +357,12 @@ function nexus_get_contact_focus_options( $include_inactive = false ) {
 			'label' => 'WordPress-Wartung mit Anfrage-Test',
 			'types' => [ 'project' ],
 		],
+		// Angebotsgebunden: nur ueber /meta-ads-solar-betreuung/ erreichbar,
+		// nicht in der Vorhaben-Liste (nexus_get_contact_offer_focus_keys()).
+		'meta_ads_betreuung' => [
+			'label' => 'Meta-Ads-Betreuung für PV-Betriebe',
+			'types' => [ 'project' ],
+		],
 		'ongoing_scope'    => [
 			'label' => 'Laufende Weiterentwicklung',
 			'types' => [ 'ongoing', 'client' ],
@@ -467,6 +473,20 @@ function nexus_get_contact_project_focus_groups() {
 }
 
 /**
+ * Angebotsgebundene Vorhaben der Projektanfrage.
+ *
+ * Diese Schluessel stehen in keiner der sechs Gruppen und erscheinen nicht in
+ * der Vorhaben-Liste. Nur ein Link mit ?focus=<schluessel> waehlt sie vor; das
+ * Formular zeigt das Vorhaben dann sichtbar an und sendet genau diesen
+ * Schluessel, damit Mail, CRM und Aktivitaet den Angebotskontext tragen.
+ *
+ * @return string[]
+ */
+function nexus_get_contact_offer_focus_keys() {
+	return [ 'meta_ads_betreuung' ];
+}
+
+/**
  * Gruppe eines Fokus-Schluessels in der Projektanfrage.
  *
  * @param string $focus Fokus-Schluessel, auch ein frueherer.
@@ -553,6 +573,12 @@ function nexus_get_contact_project_focus_copy() {
 			'messageHelp'        => 'Wo gehen Ihre Anfragen ein, welches CRM nutzen Sie und wer übernimmt den Rückruf?',
 			'messagePlaceholder' => 'Anfragen kommen über … · Unser CRM: … · Den Rückruf übernimmt …',
 			'submitLabel'        => 'Sofortkontakt anfragen',
+		],
+		'meta_ads_betreuung' => [
+			'messageLabel'       => 'Laufende Kampagnen, Einsatzgebiet und Weg der Anfragen',
+			'messageHelp'        => 'Welche Kampagnen laufen auf Facebook und Instagram, wer betreut sie heute, wo montieren Sie und wo landen die Anfragen? Stichworte reichen. Bitte keine Zugangsdaten eintragen.',
+			'messagePlaceholder' => 'Kampagnen: … · Betreut bisher: … · Einsatzgebiet: … · Anfragen landen in …',
+			'submitLabel'        => 'Betreuung besprechen',
 		],
 		'tracking' => [
 			'messageLabel'       => 'Website, Messziel und aktuelles Setup',

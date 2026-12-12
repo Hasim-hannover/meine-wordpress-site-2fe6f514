@@ -275,6 +275,10 @@ function hu_get_forced_singular_seo_map() {
 				'title'       => sprintf( 'WordPress-Wartung mit Anfrage-Test | ab %s/Monat', hu_maintenance_price() ),
 				'description' => sprintf( 'WordPress-Wartung ab %s netto im Monat. Mit Updates, Backups und echter Testanfrage inklusive Prüfung von Zustellung und Tracking. Monatlich kündbar.', hu_maintenance_price() ),
 			],
+			'meta-ads-solar-betreuung' => [
+				'title'       => 'Meta Ads für PV-Betriebe übernehmen und betreuen | Haşim Üner',
+				'description' => 'Haşim Üner übernimmt laufende Facebook- und Instagram-Kampagnen von PV-Betrieben und prüft mit dem Vertrieb, welche Anfragen zu Beratungsterminen führen.',
+			],
 			'technisches-seo-wordpress' => [
 				'title'       => 'Technisches WordPress-SEO: Befund & Korrektur | Haşim Üner',
 				'description' => sprintf( 'Technisches SEO für bestehende WordPress-Websites: SEO-Befund für %s netto zu Indexierung, Vorlagen und Ladezeit, danach Korrekturen zum Festpreis.', hu_seo_finding_price() ),

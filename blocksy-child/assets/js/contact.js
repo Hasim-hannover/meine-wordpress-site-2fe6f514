@@ -223,6 +223,7 @@
             focus: { label: 'Thema', errorId: 'contact-focus-error' },
             message: { label: 'Nachricht', errorId: 'contact-message-error' },
             website_url: { label: 'Website', errorId: 'contact-website-error' },
+            ad_budget: { label: 'Werbebudget', errorId: 'contact-ad_budget-error' },
             name: { label: 'Name', errorId: 'contact-name-error' },
             email: { label: 'E-Mail', errorId: 'contact-email-error' },
             consent: { label: 'Datenschutz', errorId: 'contact-consent-error' }

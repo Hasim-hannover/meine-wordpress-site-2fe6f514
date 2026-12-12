@@ -112,7 +112,8 @@ function hu_enqueue_assets() {
 	$is_contact_route          = function_exists( 'nexus_is_contact_page' ) && nexus_is_contact_page();
 	$is_monitor_route          = function_exists( 'hu_monitor_is_route' ) && hu_monitor_is_route();
 	$is_maintenance            = function_exists( 'hu_is_maintenance_page' ) && hu_is_maintenance_page();
-	$uses_legacy_design_system = ! ( is_front_page() || hu_is_person_page() || $is_results_hub || $is_references || $is_takeover || $is_technical_seo || $is_glossary || $is_whitelabel || $is_contact_route || $is_monitor_route || $is_maintenance || is_page( 'wordpress-website-erstellen-lassen' ) || is_page_template( 'page-wordpress-website-erstellen-lassen.php' ) || $is_sst_route || $is_ga4_route || $is_case_study_route );
+	$is_meta_ads_solar         = function_exists( 'hu_is_meta_ads_solar_page' ) && hu_is_meta_ads_solar_page();
+	$uses_legacy_design_system = ! ( is_front_page() || hu_is_person_page() || $is_results_hub || $is_references || $is_takeover || $is_technical_seo || $is_glossary || $is_whitelabel || $is_contact_route || $is_monitor_route || $is_maintenance || $is_meta_ads_solar || is_page( 'wordpress-website-erstellen-lassen' ) || is_page_template( 'page-wordpress-website-erstellen-lassen.php' ) || $is_sst_route || $is_ga4_route || $is_case_study_route );
 	if ( $uses_legacy_design_system ) {
 		hu_enqueue_css( 'nexus-design-system', 'design-system.css', [ 'blocksy-child-style' ] );
 	}
@@ -357,6 +358,14 @@ function hu_enqueue_assets() {
 	if ( $is_maintenance ) {
 		hu_enqueue_css( 'hu-wordpress-wartung-css', 'wordpress-wartung.css', [ 'nexus-system-css' ] );
 		hu_enqueue_js( 'hu-wordpress-wartung-js', 'wordpress-wartung.js', [] );
+	}
+
+	// ── E1c) Meta-Ads-Betreuung für PV-Betriebe ───────────────────
+	// Das Skript blendet nur Druckknopf und Zählzeile des Übergabeprotokolls
+	// ein und setzt den aktiven Abschnitt. Ohne JS bleibt alles lesbar.
+	if ( $is_meta_ads_solar ) {
+		hu_enqueue_css( 'hu-meta-ads-solar-css', 'meta-ads-solar.css', [ 'nexus-system-css' ] );
+		hu_enqueue_js( 'hu-meta-ads-solar-js', 'meta-ads-solar.js', [] );
 	}
 
 	// ── E2) Kontakt ───────────────────────────────────────────────

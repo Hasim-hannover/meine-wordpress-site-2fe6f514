@@ -568,6 +568,18 @@ Projektabschluss und ruhiger Agentur-Zweitweg, zentrale Metadaten und
   Seite über die öffentliche Status-API und verlinkt `/anfrage-monitor/`.
   Ortsbezogene Wartungs-Queries bleiben auf
   `/wordpress-agentur-hannover/`; `/wordpress-wartung-hannover/` bleibt 410.
+- **`/meta-ads-solar-betreuung/`** (`page-meta-ads-solar-betreuung.php`, Repo-Stand
+  2026-12-12, noch nicht live): Leistungsseite „Meta-Ads-Betreuung für
+  PV-Betriebe“ auf `system.css` plus `meta-ads-solar.css` und
+  `meta-ads-solar.js` (Kapitelmarke, Zähler und Druck des Übergabeprotokolls;
+  ohne Speicherung, ohne Netzwerk). Daten aus `inc/meta-ads-solar.php`,
+  Fallzahlen aus `hu_e3_canon()`/`hu_e3_metric()`. Seite wird beim Deploy über
+  `hu_get_provisioned_pages()` angelegt; Route `meta_ads_solar`, Service-Schema
+  ohne Angebot, Title/Description aus `seo-meta.php`, Query-Owner für
+  `meta ads photovoltaik betreuung`. Kopf in Modus `voll` mit Tür „Projekt
+  anfragen“, Footer-Register unterdrückt, Navigation unverändert. Eingang
+  von `/performance-marketing/` (`perf_proof_meta_ads_solar`). Kontakt:
+  `focus=meta_ads_betreuung` (siehe CONVERSION_ROUTING).
 - **`/wordpress-website-erstellen-lassen/`** (`page-wordpress-website-erstellen-lassen.php`,
   Die Anfrage-Website, finale Gestaltung 06.10.2026, Produktmodell 14.11.2026):
   Hero und Abschnitt 01 zeigen dasselbe Produktmodell aus fünf Schichten

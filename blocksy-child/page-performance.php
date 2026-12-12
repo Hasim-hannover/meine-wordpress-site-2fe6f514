@@ -208,6 +208,7 @@ get_header();
 				<div class="ausgang">
 					<a class="textlink" href="<?php echo esc_url( $case_url ); ?>" data-track-action="perf_proof_case" data-track-category="proof" data-track-section="perf_proof">Fallstudie und Herleitung ansehen</a>
 					<a class="textlink" href="<?php echo esc_url( $references_url ); ?>" data-track-action="perf_proof_references" data-track-category="proof" data-track-section="perf_proof">Weitere Projekte und Referenzen</a>
+					<a class="textlink" href="<?php echo esc_url( hu_get_commercial_route( 'meta_ads_solar' ) ); ?>" data-track-action="perf_proof_meta_ads_solar" data-track-category="navigation" data-track-section="perf_proof">Laufende Meta-Kampagnen für PV-Betriebe</a>
 				</div>
 			</div>
 			<aside class="marg"><p class="note"><span class="label">Übertragbar?</span>Das hängt an Marktgröße, Angebot und Wettbewerb. Die Fallstudie legt die Herleitung offen, statt die Zahl allein zu zeigen.</p></aside>

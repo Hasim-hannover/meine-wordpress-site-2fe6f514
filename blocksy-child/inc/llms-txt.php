@@ -167,6 +167,11 @@ function nexus_get_llms_txt_sections() {
 					'description' => sprintf( 'Bezahlte Nachfrage über Google Ads und Meta in fester Reihenfolge: erst Conversion-Messung (ab %1$s netto), dann Zielseite (Landingpage %2$s netto), dann Budget. Performance-Agenturen werden zu White-Label weitergeführt.', function_exists( 'hu_tracking_price' ) ? hu_tracking_price( 'measurement', 'setup' ) : '', function_exists( 'hu_landingpage_price' ) ? hu_landingpage_price() : '' ),
 				],
 				[
+					'label'       => 'Meta-Ads-Betreuung für PV-Betriebe',
+					'url'         => hu_get_commercial_route( 'meta_ads_solar' ),
+					'description' => 'Laufende Facebook- und Instagram-Kampagnen für Photovoltaikbetriebe mit eigenem Vertrieb, persönlich betreut von Haşim Üner (Pattensen bei Hannover, remote in DACH). Zeigt einen Beispiel-Monatsbericht ohne echte Kontozahlen, wer was freigibt und ein druckbares Übergabeprotokoll für den Wechsel der Betreuung. Kein öffentlicher Preis; Anfrage über einen eigenen Kontaktfokus, nicht über den Marktcheck.',
+				],
+				[
 					'label'       => 'WordPress Agentur Hannover',
 					'url'         => $urls['agentur'] ?? home_url( '/wordpress-agentur-hannover/' ),
 					'description' => 'Lokale Seite für den Agentur-Intent: WordPress-Leistungen mit einem Ansprechpartner und öffentlich prüfbare Projekte, danach die Entscheidung klassische Agentur oder direkte Verantwortung; führt passend zu Website, Tracking und Conversion weiter.',

@@ -216,6 +216,7 @@ $expect_funnel = [
 	'agentur_local' => [ 'voll', 'projekt', '' ],
 	'imprint'       => [ 'voll', 'projekt', '' ],
 	'conversion'    => [ 'voll', 'projekt', '' ],
+	'meta_ads_solar' => [ 'voll', 'projekt', '' ],
 	'not_found'     => [ 'voll', 'projekt', '' ],
 	'whitelabel'    => [ 'voll', 'aufgabe', 'whitelabel' ],
 	'solar'         => [ 'fokus', null, 'energy' ],
@@ -266,6 +267,7 @@ $expect_current = [
 	'agentur_local' => [],
 	'imprint'       => [],
 	'conversion'    => [],
+	'meta_ads_solar' => [],
 	'not_found'     => [],
 	// Agency and reference pages are distinct destinations.
 	'whitelabel'    => [ 'Für Agenturen' => 'page' ],
@@ -285,7 +287,7 @@ foreach ( nav_test_contexts() as $context => $definition ) {
 
 	// Door register: on every page except /kontakt/ and the Money Pages in hu_footer_register_suppressed_templates(),
 	// six doors in one click, own way marked, not hidden.
-	if ( in_array( $context, [ 'home', 'contact', 'conversion', 'references', 'takeover', 'technical_seo' ], true ) ) {
+	if ( in_array( $context, [ 'home', 'contact', 'conversion', 'meta_ads_solar', 'references', 'takeover', 'technical_seo' ], true ) ) {
 		nav_check( 0 === $footer_x->query( '//nav[@class="register"]' )->length, "{$context}: footer skips the door register" );
 		nav_check( 1 === $footer_x->query( '//footer[@id="footer"]' )->length && 1 === $footer_x->query( '//nav[@aria-label="Weitere Seiten"]' )->length, "{$context}: footer keeps direct line, directory and sender" );
 	} else {

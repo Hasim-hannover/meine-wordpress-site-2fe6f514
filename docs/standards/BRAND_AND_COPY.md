@@ -340,8 +340,23 @@ Die Fragen folgen dem gewählten Produkt, auch nach einem Themenwechsel.
 Website: Angebot und Starttermin. Landingpage: Angebot, Besucherquelle und
 Termin. Energie-Anfragesystem: Zielgebiet, Anfragequellen und Start.
 Sofortkontakt: Anfragequellen, CRM und Rückruf. Tracking: Website, Messziel
-und aktuelles Setup. Die Anfrage bleibt unverbindlich; fehlende Kenntnisse
+und aktuelles Setup. Meta-Ads-Betreuung: laufende Kampagnen, bisherige
+Betreuung, Einsatzgebiet und Weg der Anfragen; keine Zugangsdaten. Die Anfrage bleibt unverbindlich; fehlende Kenntnisse
 über Tracking-Tools oder ein CRM sind kein Ausschlusskriterium.
+
+## Meta-Ads-Betreuung für PV-Betriebe (seit 2026-12-12)
+
+`/meta-ads-solar-betreuung/` ist eine bewusste Ausnahme vom Energie-Routing:
+Der Leser betreibt bereits Meta-Kampagnen und entscheidet über die Übergabe der
+Betreuung, nicht über eine Marktdiagnose. Deshalb führt die Seite in die
+Projektanfrage (`focus=meta_ads_betreuung`), nicht in den Marktcheck. Grenzen
+der Copy: kein öffentlicher Preis und keine Pakete; keine Abwertung der
+bisherigen Agentur; Wärmepumpen nur, wo der Fall es verlangt; Motivproduktion,
+organische Beiträge, Community-Management und Video sind nicht enthalten,
+Google Ads nur als Ergänzung. Der Referenzfall heißt öffentlich
+„mittelständischer PV-Installationsbetrieb in DACH“ und nennt 1.750 Anfragen
+insgesamt; 150 € und 22 € stehen mit eigener Bezugsgröße, nie als
+Vorher/Nachher; 15 % nur für vorqualifizierte CRM-Leads.
 
 ## Brand Colors (Project Override)
 

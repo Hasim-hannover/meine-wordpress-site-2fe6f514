@@ -37,6 +37,8 @@ function nav_test_contexts() {
 		'imprint'       => [ 'path' => '/impressum/', 'front' => false, 'page' => 'impressum', 'template' => 'page-impressum.php' ],
 		// Money Page ohne Tuerregister im Fuss (hu_footer_register_suppressed_templates()).
 		'conversion'    => [ 'path' => '/conversion-optimierung/', 'front' => false, 'page' => 'conversion-optimierung', 'template' => 'page-conversion-optimierung.php' ],
+		// Meta-Ads-Betreuung fuer PV-Betriebe: Money Page ohne Tuerregister, generische Projekt-Tuer.
+		'meta_ads_solar' => [ 'path' => '/meta-ads-solar-betreuung/', 'front' => false, 'page' => 'meta-ads-solar-betreuung', 'template' => 'page-meta-ads-solar-betreuung.php' ],
 		'not_found'     => [ 'path' => '/gibt-es-nicht/', 'front' => false, 'page' => '', 'template' => '' ],
 		'whitelabel'    => [ 'path' => '/whitelabel-retainer/', 'front' => false, 'page' => 'whitelabel-retainer', 'template' => 'page-whitelabel-retainer.php' ],
 		// Solar-Seite: Leiste im Modus fokus (Wortmarke und Leiter der Seite).

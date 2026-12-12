@@ -31,6 +31,11 @@ if ( 'page-solar-leads-kosten-studie.php' === $template ) {
 	require_once get_stylesheet_directory() . '/inc/cpo-calculator.php';
 }
 
+// The Meta-Ads page reads its handover protocol and contact URL from its module.
+if ( 'page-meta-ads-solar-betreuung.php' === $template ) {
+	require_once get_stylesheet_directory() . '/inc/meta-ads-solar.php';
+}
+
 nav_test_use_context( $context );
 
 if ( 'page-solar-leads-kaufen-alternative.php' === $template ) {

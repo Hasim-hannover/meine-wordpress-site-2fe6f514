@@ -32,6 +32,7 @@ A page can remain the canonical SEO destination for its query while its CTA rout
 | `/wordpress-agentur-hannover/` | Local `wordpress agentur hannover` search intent | Local SEO acquisition + decision hub: Agenturmodell vs. direkte Verantwortung | Project request without preset focus (`hu_get_navigation_project_request_url()`, since 2026-09-26) | Context owners: Website, Conversion Tracking, Conversion-Optimierung; proof: public references `/#referenzen` and case study |
 | `/technisches-seo-wordpress/` | Bestehende WordPress-Website mit technischem SEO-Problem | Befund, separat vereinbarte Korrektur und dokumentierte Abnahme | `SEO-Projekt anfragen` → `/kontakt/?type=project&focus=seo` | Fachartikel, eigenes prüfbares Arbeitsbeispiel, alternative Angebote nach Anlass |
 | `/wordpress-wartung/` | Unternehmen mit bestehender WordPress-Website, die laufende Wartung suchen | WordPress-Wartung mit Anfrage-Test: Monatspreise für Website und WooCommerce, Ausfall-Reaktion werktags, Übernahme-Check angerechnet | `Wartung anfragen` → `/kontakt/?type=project&focus=wartung`; Positionen hero/price/close | Interaktiver Anfrage-Test im Hero, Status des wöchentlichen Monitors für hasimuener.de, Link zu `/anfrage-monitor/` (noindex), Beispiel eines privaten Monatsberichts und Ratgeber zu Wartungskosten |
+| `/meta-ads-solar-betreuung/` | PV-Betriebe mit eigenem Vertrieb und laufenden Meta-Kampagnen, die die Betreuung übergeben wollen (route `meta_ads_solar`, seit 2026-12-12) | Laufende Betreuung von Facebook- und Instagram-Kampagnen mit monatlicher Entscheidung zusammen mit dem Vertrieb; kein öffentlicher Preis | `Betreuung besprechen` → `/kontakt/?type=project&focus=meta_ads_betreuung` (`cta_meta_solar_hero_request`, `cta_meta_solar_handover_request`, `cta_meta_solar_close_request`); Leser einer Akquise-Mail dürfen direkt auf die Mail antworten | Beispielbericht (`meta_solar_hero_to_report`), PV-Referenzfall (`meta_solar_hero_case`, `meta_solar_case_link`), Werdegang (`meta_solar_work_about`), Mail/Telefon im Abschluss (`meta_solar_close_mail`, `meta_solar_close_phone`); Druck des Übergabeprotokolls (`meta_solar_handover_print`). Bewusste Energie-Ausnahme: kein Marktcheck-Weg, weil der Leser schon Kampagnen fährt und keine Marktdiagnose sucht. Eingang nur von `/performance-marketing/` (`perf_proof_meta_ads_solar`), keine Navigation, kein Footer-Register |
 | `/wordpress-website-uebernehmen/` | Unternehmen mit bestehender WordPress-Website | Übernahme-Check, danach abgegrenzte Weiterentwicklung | `Übernahme-Check anfragen` → `/kontakt/?type=project&focus=takeover` | E3-Projektbeleg, Website-/Relaunch-Angebot und leiser Agenturweg |
 | `/referenzen/` | WordPress-Referenzen und Projektbelege | Kompakte Projektfälle aus dem Referenzkanon, ohne vertrauliche Kennzahlen | Allgemeine Projektanfrage; Agentur-Zweitweg | Neue eigenständige Übersicht; bestehende Ergebnisse-Redirects bleiben erhalten |
 | `/ergebnisse/` | Retired proof hub (since 2026-09-25) | 301 to `/case-study-solar-leadgenerierung/`; excluded from sitemap and `llms.txt` | none | Menu item „Referenzen“ → `/referenzen/`; route `results` → case study |
@@ -153,6 +154,19 @@ Gruppen-Schlüssel. `?type=` `audit`, `implementation`, `ongoing`, `general`
 und `client` öffnen die Projektanfrage; sichtbar bleiben nur `project`,
 `analysis` (Conversion-Analyse, eigene Themenliste) und die Ersteinschätzung.
 Der Server nimmt alle bisherigen Typen und Fokuswerte weiter an.
+
+### Kontakt: angebotsgebundener Fokus (seit 2026-12-12)
+
+`nexus_get_contact_offer_focus_keys()` nennt Fokuswerte, die zu genau einer
+Angebotsseite gehören und nicht unter den sechs Vorhaben stehen. Einziger Wert:
+`meta_ads_betreuung` (nur `type=project`). Kommt `/kontakt/` mit diesem Fokus,
+steht die Option sichtbar und ausgewählt an erster Stelle der Vorhaben-Liste;
+Überschrift, Briefing-Fragen und Absenden-Button („Betreuung besprechen“)
+folgen dem Fokus, das allgemeine Budget entfällt, stattdessen gibt es das
+optionale Feld `ad_budget` (monatliches Werbebudget). Den Marktcheck-Link zeigt
+die Kontaktseite bei diesem Fokus nicht. Label, Werbebudget-Label und Fokus
+setzt der Server; Mail und CRM tragen „Meta-Ads-Betreuung für PV-Betriebe“.
+Ohne diesen Fokus bleibt die Kontaktseite unverändert.
 
 ## Homepage: direkter Freelancer-Einstieg
 
