@@ -318,6 +318,17 @@
 
 /* ── Fortschritt ───────────────────────────────────────────── */
 
+.contact-page .contact-website-scope[data-offer-scope] {
+    margin: 0;
+    padding: var(--s1) clamp(1.35rem, 3vw, 2.15rem);
+    border-bottom: 1px solid var(--haar);
+    font-family: var(--mono);
+    font-size: var(--mono-m);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tinte);
+}
+
 .contact-page .contact-flow-progress {
     display: grid;
     gap: 0.7rem;
