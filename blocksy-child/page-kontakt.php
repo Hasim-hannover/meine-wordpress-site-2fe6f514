@@ -77,6 +77,18 @@ if ( 'project' === $selected_type ) {
 			$selected_focus = $option_key;
 		}
 	}
+
+	// Angebotsgebundenes Vorhaben (nexus_get_contact_offer_focus_keys()): nur
+	// per Link vorgewaehlt, dann als eigene, sichtbare Option an erster Stelle.
+	if ( in_array( $requested_focus, nexus_get_contact_offer_focus_keys(), true ) && isset( $focus_options[ $requested_focus ] ) ) {
+		$public_focus_options = [
+			$requested_focus => [
+				'label' => $focus_options[ $requested_focus ]['label'],
+				'types' => (array) $focus_options[ $requested_focus ]['types'],
+			],
+		] + $public_focus_options;
+		$selected_focus = $requested_focus;
+	}
 } else {
 	$public_focus_options = array_filter(
 		$focus_options,
@@ -171,6 +183,14 @@ if ( 'website' === $selected_focus ) {
 	$form_title = 'Zwei kurze Schritte zur Wartungsanfrage.';
 	$form_intro = 'Nennen Sie Ihre Website und kurz, worauf ich bei der Wartung achten soll. Ich melde mich zu Ihrer Anfrage und zum möglichen Start.';
 	$message_step_title = 'Welche Website soll gewartet werden?';
+} elseif ( 'meta_ads_betreuung' === $selected_focus ) {
+	// Laufende Kampagnen statt Projektbudget: das Werbebudget ersetzt den
+	// Budgetrahmen, der Marktcheck-Einstieg entfaellt (CONVERSION_ROUTING.md).
+	$hero_title = 'Ihre laufenden Meta-Kampagnen besprechen.';
+	$form_title = 'Zwei kurze Schritte zum Gespräch über Ihre Kampagnen.';
+	$form_intro = 'Beschreiben Sie, welche Kampagnen laufen, wo Sie montieren und wie Anfragen heute bei Ihrem Vertrieb ankommen. Den Preis halte ich vor dem Start schriftlich fest.';
+	$message_step_title = 'Was läuft heute in Ihrem Werbekonto?';
+	$show_budget_field  = false;
 } elseif ( 'tracking' === $selected_focus && 'project' === $selected_type ) {
 	$hero_title = 'Worum geht es bei Ihrem Tracking-Projekt?';
 	$form_title = 'Zwei kurze Schritte zu Ihrer Tracking-Anfrage.';
@@ -194,6 +214,7 @@ if ( 'project' === $selected_type && isset( $project_focus_copy[ $selected_focus
 // Versuch Ersteinschätzung (/kontakt/?focus=ersteinschaetzung). Den Typ gibt
 // es nur bei eingeschaltetem Schalter; alle Texte kommen aus dem Kanon.
 $is_first_assessment = function_exists( 'nexus_is_first_assessment_request' ) && nexus_is_first_assessment_request( $selected_type );
+$is_offer_focus      = 'project' === $selected_type && in_array( $selected_focus, nexus_get_contact_offer_focus_keys(), true );
 if ( $is_first_assessment ) {
 	$hero_title   = hu_first_assessment_text( 'title' );
 	$submit_label = hu_first_assessment_text( 'submit' );
@@ -246,7 +267,9 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 					<p class="contact-after__label">Was passiert danach?</p>
 					<p class="contact-after__text"><?php echo esc_html( $after_text ); ?></p>
 				</div>
-				<?php if ( ! $is_first_assessment ) : ?>
+				<?php if ( $is_offer_focus ) : ?>
+				<p class="contact-lead">Facebook und Instagram für PV-Betriebe: kurz einordnen, was läuft, direkt bei mir landen.</p>
+				<?php elseif ( ! $is_first_assessment ) : ?>
 				<p class="contact-lead">WordPress, Tracking, Conversion oder technisches SEO: kurz einordnen, Engpass benennen, direkt bei mir landen.</p>
 				<?php endif; ?>
 				<p class="contact-alternatives">
@@ -269,9 +292,11 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 					<a href="<?php echo esc_url( $agency_url ); ?>" data-track-action="contact_route_agency" data-track-category="contact" data-track-section="contact_routes">
 						<span>Für Agenturen</span><strong>White-Label-Aufgabe beschreiben</strong>
 					</a>
+					<?php if ( ! $is_offer_focus ) : // Wer laufende Kampagnen bespricht, wird nicht zum Marktcheck umgelenkt. ?>
 					<a href="<?php echo esc_url( $energy_url ); ?>" data-track-action="contact_route_energy" data-track-category="contact" data-track-section="contact_routes">
 						<span>Solar &amp; Wärmepumpe</span><strong>Zum Marktcheck</strong>
 					</a>
+					<?php endif; ?>
 				</nav>
 
 				<a class="contact-direct-mail" href="<?php echo esc_url( 'mailto:' . $contact_email ); ?>"><?php echo esc_html( $contact_email ); ?></a>
@@ -299,6 +324,9 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 				data-contact-events-variant="<?php echo esc_attr( $is_first_assessment ? 'kurz' : ( $is_scoped_focus ? 'mit_thema' : 'ohne_thema' ) ); ?>"
 				<?php if ( 'project' === $selected_type ) : ?>data-contact-focus-copy="<?php echo esc_attr( wp_json_encode( $project_focus_copy ) ); ?>"<?php endif; ?>
 				action="<?php echo esc_url( $rest_endpoint ); ?>" method="post" novalidate>
+				<?php if ( $is_offer_focus ) : ?>
+				<p class="contact-website-scope" data-offer-scope><?php echo esc_html( 'Vorhaben: ' . $public_focus_options[ $selected_focus ]['label'] ); ?></p>
+				<?php endif; ?>
 				<?php if ( ! empty( $energy_scope ) ) : ?>
 				<p class="contact-website-scope" data-energy-scope><?php echo esc_html( nexus_get_energy_scope_summary( $energy_scope ) ); ?></p>
 				<input type="hidden" name="products" value="<?php echo esc_attr( $energy_scope['products'] ); ?>">
@@ -400,6 +428,18 @@ if ( isset( $_GET['ausgangslage'] ) && function_exists( 'hu_contact_situation_op
 								<label for="contact-website">Website <span>optional</span></label>
 								<input id="contact-website" name="website_url" type="url" autocomplete="url" inputmode="url" placeholder="<?php echo esc_attr( $website_placeholder ); ?>" value="<?php echo esc_attr( $prefill_url ); ?>">
 							</div>
+							<?php if ( $is_offer_focus ) : ?>
+							<div class="contact-field" data-contact-field="ad_budget">
+								<label for="contact-ad-budget">Monatliches Werbebudget <span>optional</span></label>
+								<select id="contact-ad-budget" name="ad_budget" aria-describedby="contact-ad_budget-error">
+									<option value="" selected>Optional auswählen</option>
+									<?php foreach ( nexus_get_contact_ad_budget_options() as $ad_budget_key => $ad_budget_label ) : ?>
+										<option value="<?php echo esc_attr( $ad_budget_key ); ?>"><?php echo esc_html( $ad_budget_label ); ?></option>
+									<?php endforeach; ?>
+								</select>
+								<p class="contact-field__error is-hidden" id="contact-ad_budget-error" aria-live="polite"></p>
+							</div>
+							<?php endif; ?>
 							<div class="contact-field<?php echo esc_attr( $show_timeline_field ? '' : ' is-hidden' ); ?>" data-contact-context-field="timeline">
 								<label for="contact-timeline" data-contact-timeline-label>Zeitfenster <span>optional</span></label>
 								<select id="contact-timeline" name="timeline" data-contact-timeline-select>

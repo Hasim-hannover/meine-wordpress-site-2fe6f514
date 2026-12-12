@@ -621,3 +621,71 @@ test('scoped tracking form keeps its submit label and optional payload', async (
   await expect(page.locator(f.feedback)).toHaveClass(/is-success/);
   await expect(page.locator(f.button)).toHaveText(label);
 });
+
+test('meta ads betreuung entry: visible offer, own budget field, server error, then success', async ({ page }) => {
+  const html = '<style>.is-hidden,[hidden]{display:none!important}</style>' + contactHtml('meta_ads_betreuung');
+  await page.route('**/*', route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: html }));
+  await page.goto('https://example.test/kontakt/?type=project&focus=meta_ads_betreuung&utm_source=akquise&utm_campaign=ausschreibung');
+
+  // Server-rendered context: own heading, visible offer, no Marktcheck way.
+  await expect(page.locator('h1')).toHaveText('Ihre laufenden Meta-Kampagnen besprechen.');
+  await expect(page.locator('[data-offer-scope]')).toHaveText('Vorhaben: Meta-Ads-Betreuung für PV-Betriebe');
+  await expect(page.locator('[name="focus"]')).toHaveValue('meta_ads_betreuung');
+  expect(await page.locator('a[href*="marktcheck"], a[href*="solar-waermepumpen-leadgenerierung"]').count()).toBe(0);
+  expect(await page.locator('[name="budget"]').count()).toBe(0);
+
+  const events = [];
+  await page.exposeFunction('recordFlow', name => events.push(name));
+  await page.evaluate(() => {
+    window.addEventListener('nexus:contact-form', event => window.recordFlow(event.detail.event));
+    window.NexusContactConfig = { restEndpoint: '/wp-json/nexus/v1/contact-request' };
+  });
+  const responses = [];
+  let payload;
+  await page.route('**/wp-json/nexus/v1/contact-request', async route => {
+    payload = route.request().postDataJSON();
+    if (responses.length === 0) {
+      responses.push(400);
+      return route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, error: 'Bitte Werbebudget prüfen.', message: 'Bitte Werbebudget prüfen.', error_code: 'invalid_ad_budget' }) });
+    }
+    const response = JSON.parse(execFileSync('php', [path.join(__dirname, 'submit-website-fixture.php')], { input: JSON.stringify(payload), encoding: 'utf8' }));
+    responses.push(response);
+    await route.fulfill({ status: response.status, contentType: 'application/json', body: JSON.stringify(response.data) });
+  });
+  for (const file of ['nexus-core.js', 'contact.js']) await page.addScriptTag({ path: js(file) });
+
+  await expect(page.locator('[data-contact-message-label]')).toHaveText('Laufende Kampagnen, Einsatzgebiet und Weg der Anfragen');
+  const briefing = 'Kampagnen: Leadformulare und Website · Betreut bisher: Agentur · Einsatzgebiet: Region Hannover · Anfragen landen in unserem CRM';
+  await page.locator('[name="message"]').fill(briefing);
+  await page.selectOption('[name="ad_budget"]', '1000_5000');
+  await page.locator('[data-contact-next]').click();
+  await page.locator('[name="name"]').fill('Fixture Person');
+  await page.locator('[name="email"]').fill('fixture@example.test');
+
+  // Client validation: no consent, no request, no success event.
+  await page.locator('[data-contact-submit]').click();
+  await expect(page.locator('[name="consent"]')).toHaveAttribute('aria-invalid', 'true');
+  expect(responses).toHaveLength(0);
+
+  // Server validation: the error lands on the budget field, still no success event.
+  await page.locator('[name="consent"]').check();
+  await expect(page.locator('[data-contact-submit]')).toHaveText('Betreuung besprechen');
+  await page.locator('[data-contact-submit]').click();
+  await expect(page.locator('[name="ad_budget"]')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#contact-ad_budget-error')).toBeVisible();
+  await expect(page.locator('[name="ad_budget"]')).toBeVisible();
+  expect(events).not.toContain('form_submitted');
+
+  // Accepted request: intercepted mails and CRM fixture, no real sending.
+  await page.selectOption('[name="ad_budget"]', '1000_5000');
+  await page.locator('[data-contact-next]').click();
+  await page.locator('[data-contact-submit]').click();
+  await expect(page.locator('[data-contact-feedback]')).toHaveClass(/is-success/);
+  expect(payload).toMatchObject({ request_type: 'project', focus: 'meta_ads_betreuung', ad_budget: '1000_5000', message: briefing, consent: '1', ads_source: 'akquise', utm_campaign: 'ausschreibung' });
+  const accepted = responses[1];
+  expect(accepted.status).toBe(201);
+  expect(accepted.meta['1']).toMatchObject({ _nexus_contact_focus: 'meta_ads_betreuung', _nexus_contact_focus_label: 'Meta-Ads-Betreuung für PV-Betriebe' });
+  for (const mail of accepted.mails) expect(mail.body).toContain('Meta-Ads-Betreuung für PV-Betriebe');
+  expect(events.filter(name => name === 'form_validation_error').length).toBeGreaterThan(0);
+  expect(events.filter(name => name === 'form_submitted')).toHaveLength(1);
+});

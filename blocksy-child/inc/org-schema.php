@@ -1417,6 +1417,19 @@ function hu_output_schema()
     $service_definitions = [
         'wordpress-website-uebernehmen' => hu_get_wordpress_takeover_service_definition(),
         'wordpress-wartung' => hu_get_wordpress_maintenance_service_definition(),
+        // Laufende Kampagnenbetreuung ohne oeffentlichen Preis: kein Offer.
+        // Sichtbarer Text und Schema nennen dieselbe Leistung, Branche und Region.
+        'meta-ads-solar-betreuung' => [
+            'name'          => 'Meta-Ads-Betreuung für PV-Betriebe',
+            'description'   => 'Persönliche Betreuung laufender Facebook- und Instagram-Kampagnen für Photovoltaikbetriebe mit eigenem Vertrieb: Kampagnensteuerung, Tracking mit Pixel und Conversions API und monatlicher Bericht, der mit dem Vertrieb prüft, welche Anfragen zu Beratungsterminen und Angeboten führen.',
+            'serviceType'   => 'Meta-Ads-Betreuung',
+            'serviceOutput' => 'Laufend betreute Meta-Kampagnen im Werbekonto des Betriebs und ein Monatsbericht mit Entscheidungen, Prüfmaßstab und Rückfragen an den Vertrieb',
+            'areaServed'    => [
+                [ '@type' => 'Country', 'name' => 'Deutschland' ],
+                [ '@type' => 'Country', 'name' => 'Österreich' ],
+                [ '@type' => 'Country', 'name' => 'Schweiz' ],
+            ],
+        ],
         'technisches-seo-wordpress' => hu_get_wordpress_technical_seo_service_definition(),
 
         // Schema == sichtbare Seite: Beschreibung und Angebotskatalog folgen
@@ -2231,7 +2244,7 @@ function hu_output_schema()
         global $post;
         if ( isset( $post ) && $post instanceof WP_Post ) {
             $template_owns_faq_schema = (
-                in_array( $slug, [ 'technisches-seo-wordpress', 'wordpress-website-uebernehmen', 'referenzen', 'ergebnisse', 'case-studies-e-commerce', 'case-studies', 'hasim-uener', 'wordpress-agentur-hannover', 'wordpress-freelancer-hannover', 'server-side-tracking-b2b', 'aroundhome-solar-einordnung', 'whitelabel-retainer', 'whitelabel-retainer-proof', 'whitelabel', 'landingpage-erstellen-lassen', 'wordpress-website-erstellen-lassen', 'wordpress-wartung' ], true )
+                in_array( $slug, [ 'technisches-seo-wordpress', 'wordpress-website-uebernehmen', 'referenzen', 'ergebnisse', 'case-studies-e-commerce', 'case-studies', 'hasim-uener', 'wordpress-agentur-hannover', 'wordpress-freelancer-hannover', 'server-side-tracking-b2b', 'aroundhome-solar-einordnung', 'whitelabel-retainer', 'whitelabel-retainer-proof', 'whitelabel', 'landingpage-erstellen-lassen', 'wordpress-website-erstellen-lassen', 'wordpress-wartung', 'meta-ads-solar-betreuung' ], true )
                 // Template-owned pages must not emit FAQs from invisible editor caches.
                 || is_page_template( 'page-ergebnisse.php' )
                 || is_page_template( 'page-case-studies-e-commerce.php' )

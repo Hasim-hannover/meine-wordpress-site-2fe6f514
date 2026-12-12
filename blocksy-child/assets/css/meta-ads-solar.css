@@ -1,0 +1,763 @@
+/* ══════════════════════════════════════════════════════════════
+   Meta-Ads-Betreuung für PV-Betriebe (/meta-ads-solar-betreuung/)
+
+   Delta auf system.css. Keine eigenen Farben, Radien oder Schriften:
+   alles kommt aus den Gutachten-Tokens. Das Signaturelement ist der
+   Monatsbericht in #bericht: ein Arbeitsblatt mit Leitfrage, Strang
+   Motiv → Vertrieb → Entscheidung und einer Kupfermarke am Massstab.
+   Die Lesereihenfolge funktioniert einspaltig; die Randspalte des
+   Berichts ist nur ab 761 px eine Spalte.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Kopf ─────────────────────────────────────────────────────── */
+
+.mas .mas-pfad ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s0);
+  margin: 0 0 var(--s4);
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--matt);
+}
+
+.mas .mas-pfad li + li::before {
+  content: "/";
+  margin-right: var(--s0);
+  color: var(--haar);
+}
+
+.mas .mas-pfad a {
+  color: var(--grau);
+  text-decoration: none;
+  padding-block: var(--s0);
+  transition: color var(--t-norm) var(--ease-weich);
+}
+
+.mas .mas-pfad a:hover { color: var(--stempel); }
+
+.mas .mas-kopf__raster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+  align-items: end;
+  gap: var(--s5);
+}
+
+.mas .mas-kopf h1 {
+  max-width: 13ch;
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+/* Der Markenname bricht nie am Bindestrich. */
+.mas .mas-ganz { white-space: nowrap; }
+
+.mas .mas-kopf .aufriss { max-width: 46ch; }
+
+.mas .mas-mailweg {
+  margin-top: var(--s2);
+  font-size: var(--grad-klein);
+  color: var(--grau);
+}
+
+.mas .mas-person { margin: 0; }
+
+.mas .mas-person img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--r0);
+  background: var(--zone2);
+}
+
+.mas .mas-person figcaption {
+  margin-top: var(--s1);
+  padding-top: var(--s0);
+  border-top: 1px solid var(--strich);
+  font-size: var(--grad-klein);
+  line-height: 1.5;
+  color: var(--grau);
+}
+
+.mas .mas-person figcaption b {
+  display: block;
+  color: var(--tinte);
+  font-weight: 600;
+}
+
+.mas .mas-beleg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s0) var(--s2);
+  margin-top: var(--s4);
+  padding-left: var(--s2);
+  border-left: 2px solid var(--stempel);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.mas .mas-beleg .mono { color: var(--stempel); }
+.mas .mas-beleg > span:nth-child(2) { flex: 1 1 32ch; }
+
+/* ── 01 Monatsbericht ─────────────────────────────────────────── */
+
+.mas .mas-bericht {
+  position: relative;
+  margin-top: var(--s4);
+  padding: var(--s3) clamp(1.25rem, 3vw, 2.5rem) var(--s4);
+  background: var(--papier);
+  border: 1px solid var(--haar);
+  border-top: 2px solid var(--strich);
+  /* Das zweite Blatt dahinter: ein Arbeitsdokument, kein Kasten. */
+  box-shadow:
+    var(--s0) var(--s0) 0 0 var(--zone),
+    var(--s0) var(--s0) 0 1px var(--haar);
+}
+
+.mas .mas-bericht__kopf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s0) var(--s2);
+  padding-bottom: var(--s1);
+  border-bottom: 1px solid var(--haar);
+}
+
+.mas .mas-bericht__kopf .mono { font-size: var(--mono-s); }
+
+.mas .mas-bericht__leitfrage { margin-top: var(--s3); }
+
+.mas .mas-bericht__leitfrage p {
+  margin-top: var(--s1);
+  max-width: 22ch;
+  font-family: var(--serif-display);
+  font-size: clamp(1.6rem, 1.15rem + 2vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+/* Strang: Motiv → Vertrieb → Entscheidung. Der letzte Knoten traegt
+   den Stempel, weil dort die Aenderung entsteht. */
+.mas .mas-strang {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+  margin: var(--s4) 0 var(--s3);
+  padding: 0;
+  list-style: none;
+}
+
+.mas .mas-strang li {
+  position: relative;
+  padding-top: var(--s2);
+  border-top: 1px solid var(--strich);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.mas .mas-strang li::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--strich);
+  border-radius: 50%;
+  background: var(--papier);
+}
+
+.mas .mas-strang li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: -0.8em;
+  right: calc(var(--s2) * -0.5);
+  transform: translateX(50%);
+  padding-inline: var(--s0);
+  background: var(--papier);
+  font-family: var(--mono);
+  font-size: var(--mono-l);
+  color: var(--grau);
+}
+
+.mas .mas-strang li:last-child { border-top-color: var(--stempel); }
+
+.mas .mas-strang li:last-child::before {
+  border-color: var(--stempel);
+  background: var(--stempel);
+}
+
+.mas .mas-strang .mono {
+  display: block;
+  margin-bottom: var(--s0);
+  font-size: var(--mono-s);
+}
+
+.mas .mas-strang li:last-child .mono { color: var(--stempel); }
+
+.mas .mas-strang b { font-weight: 500; }
+
+.mas .mas-bericht__koerper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 12.5rem);
+  gap: var(--s4);
+  align-items: start;
+}
+
+.mas .mas-befund { margin: 0; }
+
+.mas .mas-befund > div {
+  display: grid;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  gap: var(--s2);
+  padding-block: var(--s2);
+  border-top: 1px solid var(--haar);
+}
+
+.mas .mas-befund dt {
+  padding-top: 0.3em;
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--grau);
+}
+
+.mas .mas-befund dd {
+  margin: 0;
+  max-width: 54ch;
+  line-height: 1.55;
+}
+
+/* Die eine Kupfermarke: der Massstab, an dem der Test gemessen wird. */
+.mas .mas-befund .mas-befund__massstab { border-top-color: var(--stempel); }
+.mas .mas-befund__massstab dt { color: var(--stempel); }
+
+.mas .mas-befund mark {
+  background: none;
+  color: var(--tinte);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--stempel);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  text-decoration-skip-ink: auto;
+}
+
+.mas .mas-entscheid {
+  position: sticky;
+  top: calc(var(--leiste-h) + var(--s3));
+  padding-top: var(--s1);
+  border-top: 2px solid var(--stempel);
+}
+
+.mas .mas-entscheid .mono { font-size: var(--mono-s); }
+
+.mas .mas-entscheid p:not(.mas-entscheid__fuss) {
+  margin-top: var(--s1);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.mas .mas-entscheid b {
+  display: block;
+  font-family: var(--serif-display);
+  font-size: 1.3rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.mas .mas-entscheid__fuss {
+  margin-top: var(--s2);
+  padding-top: var(--s0);
+  border-top: 1px solid var(--haar);
+  font-size: var(--grad-klein);
+  line-height: 1.5;
+  color: var(--grau);
+}
+
+/* Zwei weitere Entscheidungen: Beobachtung links, Entscheidung rechts. */
+.mas .mas-weitere { margin-top: var(--s5); }
+
+.mas .mas-weitere h3 {
+  margin: 0 0 var(--s1);
+  font-size: var(--mono-s);
+}
+
+.mas .mas-weitere ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--strich);
+}
+
+.mas .mas-weitere li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s3);
+  padding-block: var(--s2);
+  border-bottom: 1px solid var(--haar);
+}
+
+.mas .mas-weitere p { line-height: 1.5; }
+
+.mas .mas-weitere .mono {
+  display: block;
+  margin-bottom: var(--s0);
+  font-size: var(--mono-s);
+}
+
+.mas .mas-weitere__sieht { color: var(--grau); }
+
+.mas .mas-weitere__tut {
+  position: relative;
+  padding-left: var(--s3);
+}
+
+.mas .mas-weitere__tut::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  top: 1.45em;
+  font-family: var(--mono);
+  color: var(--stempel);
+}
+
+/* Herleitung der Zahlen: aufklappbar, damit die Entscheidung oben bleibt. */
+.mas .mas-technik {
+  margin-top: var(--s4);
+  border-top: 1px solid var(--haar);
+  border-bottom: 1px solid var(--haar);
+}
+
+.mas .mas-technik summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  min-height: 48px;
+  padding-block: var(--s1);
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: var(--mono-l);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinte);
+  transition: color var(--t-norm) var(--ease-weich);
+}
+
+.mas .mas-technik summary::-webkit-details-marker { display: none; }
+.mas .mas-technik summary:hover { color: var(--stempel); }
+
+.mas .mas-technik summary::after {
+  content: "+";
+  font-size: 1.1rem;
+  color: var(--stempel);
+  transition: transform var(--t-norm) var(--ease-aus);
+}
+
+.mas .mas-technik[open] summary::after { transform: rotate(45deg); }
+
+.mas .mas-technik dl { margin: 0 0 var(--s3); }
+
+.mas .mas-technik dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  gap: var(--s2);
+  padding-block: var(--s1);
+  border-top: 1px solid var(--haar);
+}
+
+.mas .mas-technik dt {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.mas .mas-technik dd {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--grau);
+}
+
+/* ── 02 Zusammenarbeit ────────────────────────────────────────── */
+
+.mas .mas-rollen {
+  margin-top: var(--s4);
+  border-top: 1px solid var(--strich);
+}
+
+.mas .mas-rolle {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: var(--s2);
+  padding-block: var(--s2);
+  border-bottom: 1px solid var(--haar);
+}
+
+.mas .mas-rolle h3 {
+  margin: 0;
+  padding-top: 0.3em;
+  font-size: var(--mono-s);
+  color: var(--stempel);
+}
+
+.mas .mas-rolle ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mas .mas-rolle li {
+  position: relative;
+  padding-left: var(--s2);
+  line-height: 1.5;
+}
+
+.mas .mas-rolle li + li { margin-top: var(--s0); }
+
+.mas .mas-rolle li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 0.45rem;
+  height: 1px;
+  background: var(--matt);
+}
+
+.mas .mas-grenzen { margin-top: var(--s4); }
+
+/* ── 03 Referenzfall ──────────────────────────────────────────── */
+
+.mas .mas-zahlen {
+  margin: var(--s4) 0 0;
+  border-top: 1px solid var(--strich);
+}
+
+.mas .mas-zahlen > div {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--s2);
+  padding-block: var(--s2);
+  border-bottom: 1px solid var(--haar);
+}
+
+.mas .mas-zahlen dt {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.mas .mas-zahlen dd {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--grau);
+}
+
+.mas .mas-zahlen__hinweis {
+  margin-top: var(--s1);
+  font-size: var(--grad-klein);
+  line-height: 1.5;
+  color: var(--matt);
+}
+
+.mas #fall .protokoll.posten { margin-top: var(--s4); }
+
+/* ── 04 Übergabeprotokoll ─────────────────────────────────────── */
+
+.mas .mas-protokoll {
+  margin-top: var(--s4);
+  padding: var(--s3) clamp(1.1rem, 3vw, 2rem);
+  background: var(--zone);
+  border-top: 2px solid var(--strich);
+}
+
+.mas .mas-nur-druck { display: none; }
+
+.mas .mas-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s0) var(--s3);
+  padding-bottom: var(--s1);
+  border-bottom: 1px solid var(--haar);
+  font-size: var(--grad-klein);
+  color: var(--grau);
+}
+
+.mas .mas-legende b {
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tinte);
+  margin-right: var(--s0);
+}
+
+.mas .mas-protokoll fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.mas .mas-fragen {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mas .mas-fragen li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--s1);
+  padding-block: var(--s2);
+  border-bottom: 1px solid var(--haar);
+}
+
+.mas .mas-fragen input {
+  grid-row: 1 / span 2;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.15em 0 0;
+  accent-color: var(--stempel);
+  cursor: pointer;
+}
+
+.mas .mas-fragen label {
+  font-weight: 500;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.mas .mas-fragen__nr {
+  margin-right: var(--s1);
+  font-size: var(--mono-m);
+  color: var(--matt);
+  transition: color var(--t-norm) var(--ease-weich);
+}
+
+.mas .mas-fragen li:has(input:checked) .mas-fragen__nr { color: var(--stempel); }
+.mas .mas-fragen li:has(input:checked) label { color: var(--grau); }
+
+.mas .mas-fragen__hinweis {
+  grid-column: 2;
+  margin-top: var(--s0);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--grau);
+}
+
+.mas .mas-fragen__tags {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--matt);
+  white-space: nowrap;
+}
+
+.mas .mas-protokoll__fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s1) var(--s2);
+  margin-top: var(--s2);
+}
+
+.mas .mas-protokoll__fuss[hidden] { display: none; }
+
+.mas .mas-protokoll__fuss .tun { margin-left: auto; }
+
+.mas .mas-schritte__titel {
+  margin: var(--s5) 0 0;
+  font-size: var(--grad-h2-leise);
+  letter-spacing: -0.02em;
+}
+
+.mas .mas-schritte {
+  margin: var(--s2) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: mas-schritt;
+  border-top: 1px solid var(--strich);
+}
+
+.mas .mas-schritte li {
+  position: relative;
+  padding: var(--s2) 0 var(--s2) var(--s4);
+  border-bottom: 1px solid var(--haar);
+  line-height: 1.5;
+  color: var(--grau);
+  counter-increment: mas-schritt;
+}
+
+.mas .mas-schritte li::before {
+  content: counter(mas-schritt, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: calc(var(--s2) + 0.2em);
+  font-family: var(--mono);
+  font-size: var(--mono-m);
+  color: var(--stempel);
+}
+
+.mas .mas-schritte b {
+  color: var(--tinte);
+  font-weight: 600;
+}
+
+/* ── Schmale Schirme ──────────────────────────────────────────── */
+
+@media (max-width: 1080px) {
+  .mas .mas-entscheid { position: static; }
+  .mas .mas-kopf__raster { grid-template-columns: minmax(0, 1fr) minmax(0, 13rem); }
+}
+
+@media (max-width: 760px) {
+  /* Das Gesicht steht direkt unter der Zusage: Kicker, H1, Person,
+     Einstieg. display: contents loest nur den Text-Container auf. */
+  .mas .mas-kopf__raster {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .mas .mas-kopf__text { display: contents; }
+
+  .mas .mas-kopf .gegenstand { order: 1; }
+  .mas .mas-kopf h1 { order: 2; }
+  .mas .mas-person { order: 3; }
+  .mas .mas-kopf .aufriss { order: 4; }
+  .mas .mas-kopf .ausgang { order: 5; }
+  .mas .mas-mailweg { order: 6; }
+
+  .mas .mas-person {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s2);
+    margin-top: var(--s3);
+  }
+
+  .mas .mas-person figcaption {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .mas .mas-kopf .aufriss { margin-top: var(--s2); }
+  .mas .mas-kopf .ausgang { margin-top: var(--s3); }
+
+  .mas .mas-strang {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-left: var(--s0);
+  }
+
+  .mas .mas-strang li {
+    padding: 0 0 var(--s2) var(--s3);
+    border-top: 0;
+    border-left: 1px solid var(--strich);
+  }
+
+  .mas .mas-strang li:last-child {
+    padding-bottom: 0;
+    border-left-color: transparent;
+  }
+
+  .mas .mas-strang li::before {
+    top: 0.15em;
+    left: -5px;
+  }
+
+  .mas .mas-strang li:not(:last-child)::after { display: none; }
+
+  .mas .mas-bericht__koerper { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+
+  .mas .mas-befund > div,
+  .mas .mas-rolle,
+  .mas .mas-technik dl > div,
+  .mas .mas-weitere li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s0);
+  }
+
+  .mas .mas-weitere li { gap: var(--s2); }
+
+  .mas .mas-zahlen > div { grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr); }
+}
+
+/* ── Druck ────────────────────────────────────────────────────────
+   Ohne Klasse druckt die ganze Seite ohne Kopf, Fuss und Schaltflaechen.
+   Mit .mas-druck (gesetzt von meta-ads-solar.js) nur das Protokoll. */
+
+@media (prefers-reduced-motion: reduce) {
+  .mas a,
+  .mas .mas-technik summary,
+  .mas .mas-technik summary::after { transition: none; }
+}
+
+@media print {
+  .leiste,
+  .fuss,
+  .mas .ausgang,
+  .mas .mas-pfad,
+  .mas .kapitel,
+  .mas .mas-protokoll__fuss { display: none !important; }
+
+  .mas section { padding-block: var(--s3); break-inside: auto; }
+  .mas .mas-bericht { box-shadow: none; }
+
+  body.mas-druck .doku > *:not(#uebergabe),
+  body.mas-druck #uebergabe .haupt > *:not(.mas-protokoll),
+  body.mas-druck #uebergabe .marg { display: none !important; }
+
+  body.mas-druck .mas-nur-druck { display: block; }
+
+  body.mas-druck .mas-protokoll {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border-top: 0;
+  }
+
+  .mas-protokoll__druckkopf {
+    margin-bottom: var(--s2);
+    padding-bottom: var(--s1);
+    border-bottom: 2px solid var(--strich);
+  }
+
+  .mas-protokoll__druckkopf strong {
+    display: block;
+    font-family: var(--serif-display);
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .mas-protokoll__druckkopf span {
+    font-family: var(--mono);
+    font-size: var(--mono-s);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grau);
+  }
+
+  .mas .mas-fragen li { break-inside: avoid; }
+}

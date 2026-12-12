@@ -1569,6 +1569,12 @@ function nexus_get_provisioned_pages() {
 			'excerpt'  => 'Monatliche WordPress-Wartung mit echter Testanfrage: Updates, Backups und die Prüfung, ob Anfragen ankommen und gemessen werden.',
 			'template' => 'page-wordpress-wartung.php',
 		],
+		[
+			'slug'     => 'meta-ads-solar-betreuung',
+			'title'    => 'Meta-Ads-Betreuung für PV-Betriebe',
+			'excerpt'  => 'Laufende Facebook- und Instagram-Kampagnen für Photovoltaikbetriebe, persönlich betreut und mit dem Vertrieb abgestimmt: welche Anfragen zu Beratungsterminen und Angeboten führen.',
+			'template' => 'page-meta-ads-solar-betreuung.php',
+		],
 	];
 }
 

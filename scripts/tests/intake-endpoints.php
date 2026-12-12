@@ -432,13 +432,32 @@ run_case( 'six project Vorhaben cover every focus key and validate', static func
 	check( 6 === count( $groups ), 'Project intake shows six Vorhaben' );
 	$members = array_merge( ...array_values( $groups ) );
 	check( count( $members ) === count( array_unique( $members ) ), 'Every focus key belongs to exactly one Vorhaben' );
-	$expected = array_diff( array_keys( $options ), [ hu_first_assessment_key() ] );
+	// Offer-bound keys (one landing page each) stay out of the six Vorhaben.
+	$expected = array_diff( array_keys( $options ), [ hu_first_assessment_key() ], nexus_get_contact_offer_focus_keys() );
 	check( [] === array_diff( $expected, $members ) && [] === array_diff( $members, array_keys( $options ) ), 'Groups cover all registered focus keys' );
 	foreach ( array_keys( $groups ) as $group ) {
 		$v = nexus_validate_contact_request_payload( array_merge( $contact, [ 'focus' => $group ] ) );
 		check( ! is_wp_error( $v ) && $options[ $group ]['label'] === $v['focus_label'], 'Vorhaben ' . $group . ' validates as project with its visible label' );
 	}
 	check( 'landingpage_anfragestrecke' === nexus_get_contact_project_focus_group( 'anfragestrecke' ) && 'analyse_sonstiges' === nexus_get_contact_project_focus_group( 'seo' ), 'Earlier focus keys map to their Vorhaben' );
+} );
+
+run_case( 'meta ads betreuung focus reaches endpoint, mails and CRM without Marktcheck', static function () use ( $contact ) {
+	$p = array_merge( $contact, [ 'focus' => 'meta_ads_betreuung', 'ad_budget' => '1000_5000', 'message' => 'Kampagnen: Leadformulare · Betreut bisher: Agentur · Einsatzgebiet: Region Hannover' ] );
+	$r = call_intake( 'contact', $p );
+	check( 201 === $r->status && true === $r->data['ok'], 'Meta-Ads-Betreuung accepted as project focus' );
+	$v = nexus_validate_contact_request_payload( $p );
+	check( ! is_wp_error( $v ) && 'Meta-Ads-Betreuung für PV-Betriebe' === $v['focus_label'], 'Offer focus carries its visible label' );
+	check( nexus_get_contact_ad_budget_options()['1000_5000'] === $v['ad_budget_label'], 'Ad budget label resolved server-side' );
+	check( 'meta_ads_betreuung' === get_post_meta( 1, '_nexus_contact_focus' ), 'Offer focus persisted in CRM' );
+	check( '' === nexus_get_contact_project_focus_group( 'meta_ads_betreuung' ), 'Offer focus belongs to no Vorhaben' );
+	foreach ( $GLOBALS['intake_test']['mails'] as $mail ) {
+		check( str_contains( $mail['body'], 'Meta-Ads-Betreuung für PV-Betriebe' ), 'Both mails carry the offer label' );
+	}
+	$bad = nexus_validate_contact_request_payload( array_merge( $p, [ 'ad_budget' => 'unknown' ] ) );
+	check( is_wp_error( $bad ) && 'invalid_ad_budget' === $bad->get_error_code(), 'Unknown ad budget rejected' );
+	$wrong_type = nexus_validate_contact_request_payload( array_merge( $p, [ 'request_type' => 'analysis' ] ) );
+	check( is_wp_error( $wrong_type ), 'Offer focus is limited to project requests' );
 } );
 
 run_case( 'website scope reaches actual endpoint, both mails and CRM', static function () use ( $contact ) {

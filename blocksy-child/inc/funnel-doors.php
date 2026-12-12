@@ -323,6 +323,7 @@ function hu_footer_register_suppressed_templates() {
 		'page-wordpress-website-uebernehmen.php',
 		'page-wordpress-wartung.php',
 		'page-technisches-seo-wordpress.php',
+		'page-meta-ads-solar-betreuung.php',
 	];
 }
 
