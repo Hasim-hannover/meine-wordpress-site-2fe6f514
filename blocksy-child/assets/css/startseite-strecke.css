@@ -634,7 +634,6 @@
 .st .st-station[open] {
   background: var(--zone);
   padding-inline: var(--s2);
-  margin-inline: calc(var(--s2) * -1);
 }
 .st .st-station[open] .st-station__nr {
   color: var(--stempel);

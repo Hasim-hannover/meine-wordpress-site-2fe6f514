@@ -93,7 +93,7 @@
 .st .wl-schichten__felder { min-width: 0; }
 .st .wl-schichten__satz { max-inline-size: 44ch; font-family: var(--serif-display); font-size: 1.2rem; line-height: 1.3; letter-spacing: -.015em; color: var(--tinte); }
 .st .wl-schichten .st-stationen { margin-top: var(--s3); }
-.st .wl-feld[open] { background: var(--zone); padding-inline: var(--s2); margin-inline: calc(var(--s2) * -1); border-left: 2px solid var(--stempel); }
+.st .wl-feld[open] { background: var(--zone); padding-inline: var(--s2); border-left: 2px solid var(--stempel); }
 @media (min-width: 768px) {
   .st .wl-feld summary { grid-template-columns: 2rem minmax(0, 1fr) 1.5rem; }
   .st .wl-feld summary::after { grid-column: 3; }
