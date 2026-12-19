@@ -472,8 +472,10 @@ $marke = static function ( $nr, $name ) {
 				<div><h2 class="st-h2" id="absicherung-h">Euer Team kann <span class="st-leiser">selbst weiterarbeiten.</span></h2><p class="st-vorspann">Auch wenn ein anderer Entwickler übernimmt, findet er den aktuellen Stand, die Zugänge und die offenen Aufgaben bei euch.</p></div>
 				<ol class="wl-ablauf"><?php foreach ( $safeguards as $i => $step ) : ?><li class="wl-ablauf__station"><span class="wl-ablauf__nr"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><p class="wl-ablauf__name"><?php echo esc_html( $step[0] ); ?></p><p class="wl-ablauf__text"><?php echo esc_html( $step[1] ); ?></p></li><?php endforeach; ?></ol>
 			</div>
-			<p><a class="st-link" href="<?php echo esc_url( home_url( '/wordpress-projekte-auslagern/' ) ); ?>" data-track-action="whitelabel_abnahme_leitfaden" data-track-category="navigation" data-track-section="absicherung">So prüft ihr auf Staging, ob ein WordPress-Projekt bereit für die Abnahme ist.</a></p>
-			<p id="eignung">Ihr sucht Unterstützung für eure eigene Unternehmenswebsite? <a class="st-link" href="<?php echo esc_url( $wl_home_url ); ?>" data-track-action="nav_whitelabel_door_home" data-track-category="navigation" data-track-section="absicherung">Zum Angebot für Unternehmen <span aria-hidden="true">→</span></a></p>
+			<div class="wl-absicherung__verweise">
+				<p><a class="st-link" href="<?php echo esc_url( home_url( '/wordpress-projekte-auslagern/' ) ); ?>" data-track-action="whitelabel_abnahme_leitfaden" data-track-category="navigation" data-track-section="absicherung">So prüft ihr auf Staging, ob ein WordPress-Projekt bereit für die Abnahme ist.</a></p>
+				<p id="eignung">Ihr sucht Unterstützung für eure eigene Unternehmenswebsite? <a class="st-link" href="<?php echo esc_url( $wl_home_url ); ?>" data-track-action="nav_whitelabel_door_home" data-track-category="navigation" data-track-section="absicherung">Zum Angebot für Unternehmen <span aria-hidden="true">→</span></a></p>
+			</div>
 		</div>
 	</section>
 

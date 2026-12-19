@@ -627,7 +627,20 @@
   list-style: none;
   border-top: 1px solid var(--tinte);
 }
-.st .st-station { border-bottom: 1px solid var(--haar); }
+.st .st-station {
+  border-bottom: 1px solid var(--haar);
+  transition: background-color var(--t-norm) var(--ease-weich);
+}
+.st .st-station[open] {
+  background: var(--zone);
+  padding-inline: var(--s2);
+}
+.st .st-station[open] .st-station__nr {
+  color: var(--stempel);
+}
+.st .st-station[open] .st-station__name {
+  color: var(--tinte);
+}
 .st .st-station summary {
   display: grid;
   grid-template-columns: 2rem minmax(0, 1fr) 1.5rem;
@@ -675,6 +688,12 @@
   color: var(--grau);
 }
 .st .st-station__detail .st-klein-label { margin-bottom: var(--s0); }
+.st .st-station__detail > div:first-child .st-klein-label { color: var(--matt); }
+.st .st-station__detail > div:nth-child(2) {
+  padding-left: var(--s2);
+  border-left: 2px solid var(--stempel);
+}
+.st .st-station__detail > div:nth-child(2) .st-klein-label { color: var(--stempel); }
 .st .st-station__beleg {
   grid-column: 1 / -1;
   padding-top: var(--s1);
@@ -1153,6 +1172,8 @@
   .st .st-neu { animation: none; }
 
   .st .st-link > span[aria-hidden="true"],
+  .st .st-station,
+  .st .st-angebotsliste li,
   .st .st-station__nr,
   .st .st-pruefungen li { transition: none; }
 
@@ -1197,6 +1218,14 @@
 .st[data-st-final] .st-belege { grid-column: 1 / -1; }
 .st[data-st-final] .st-fall { border: 0; margin-top: var(--s4); padding: 0; }
 .st[data-st-final] .st-fall__text > p:not(.st-klein-label) { margin-top: var(--s2); }
+.st[data-st-final] .st-fall__abzweige {
+  display: grid;
+  gap: var(--s1);
+  margin-top: var(--s3);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--haar);
+}
+.st[data-st-final] .st-fall__abzweige .st-link { margin-top: 0; }
 .st[data-st-final] .st-verlauf { list-style: none; margin: var(--s3) 0 0; padding: 0; border-top: 1px solid var(--tinte); }
 .st[data-st-final] .st-verlauf li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s1); padding-block: var(--s1); border-bottom: 1px solid var(--haar); font-size: 0.94rem; line-height: 1.5; color: var(--grau); }
 .st[data-st-final] .st-verlauf .st-klein-label { color: var(--tinte); }
@@ -1274,16 +1303,22 @@
 .st[data-st-final] .st-weiter > p { flex: 1 1 30ch; }
 /* Bestand: eine Zeile je Leistung (Name, Kanonpreis, Unterseite) statt
    Karten. Mobil untereinander, ab 768 px in drei Spalten. */
-.st[data-st-final] .st-angebotsliste { list-style: none; margin: 0; padding: 0; }
-.st[data-st-final] .st-angebotsliste li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s0) var(--s3); align-items: baseline; padding-block: var(--s2); border-bottom: 1px solid var(--haar); }
-.st[data-st-final] .st-angebotsliste__name { font-family: var(--serif-display); font-size: 1.15rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
-.st[data-st-final] .st-angebotsliste__preis { font-family: var(--mono); font-size: .875rem; font-variant-numeric: tabular-nums; color: var(--grau); }
-.st[data-st-final] .st-angebotsliste .st-link { justify-self: start; display: inline-block; padding-block: var(--s0); font-size: .88rem; }
+.st[data-st-final] .st-angebotsliste { list-style: none; margin: 0; padding: 0; counter-reset: st-bestand; }
+.st[data-st-final] .st-angebotsliste li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s0) var(--s2); align-items: baseline; padding-block: var(--s2); border-bottom: 1px solid var(--haar); counter-increment: st-bestand; transition: background-color var(--t-mikro) var(--ease-weich); }
+.st[data-st-final] .st-angebotsliste li::before { content: "0" counter(st-bestand); font-family: var(--mono); font-size: var(--mono-s); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--matt); }
+.st[data-st-final] .st-angebotsliste__name { font-family: var(--serif-display); font-size: 1.15rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; color: var(--tinte); }
+.st[data-st-final] .st-angebotsliste__preis { grid-column: 2; font-family: var(--mono); font-size: .875rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--tinte); }
+.st[data-st-final] .st-angebotsliste .st-link { grid-column: 2; justify-self: start; display: inline-block; padding-block: var(--s0); font-size: .88rem; }
+@media (hover: hover) and (pointer: fine) {
+  .st[data-st-final] .st-angebotsliste li:hover { background: color-mix(in srgb, var(--tinte) 4%, transparent); padding-inline: var(--s1); margin-inline: calc(var(--s1) * -1); }
+}
 .st[data-st-final] .st-preisnotiz { margin-top: var(--s3); font-size: var(--grad-klein); color: var(--matt); }
 .st[data-st-final] .st-einwand { margin-top: var(--s3); padding-top: var(--s2); border-top: 1px solid var(--haar); font-size: 0.97rem; color: var(--grau); }
 .st[data-st-final] .st-einwand strong { color: var(--tinte); }
 .st[data-st-final] .st-ablauf { margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid var(--haar); }
 .st[data-st-final] .st-ablauf ol, .st[data-st-final] .st-danach { display: grid; gap: var(--s3); list-style: none; padding: 0; margin: var(--s3) 0 0; }
+.st[data-st-final] .st-ablauf ol li { position: relative; padding-top: var(--s2); border-top: 1px solid var(--haar); }
+.st[data-st-final] .st-ablauf ol li::before { content: ""; position: absolute; top: -1px; left: 0; width: 2rem; height: 2px; background: var(--stempel); }
 .st[data-st-final] .st-ablauf h4 { margin-block: var(--s1); font-family: var(--serif-display); font-size: 1.3rem; line-height: 1.25; font-weight: 500; }
 .st[data-st-final] .st-ablauf li > p:last-child, .st[data-st-final] .st-danach li { font-size: 0.94rem; line-height: 1.55; color: var(--grau); }
 .st[data-st-final] .st-ablauf .st-klein-label, .st[data-st-final] .st-danach .st-klein-label { color: var(--stempel); }
@@ -1307,7 +1342,9 @@
   .st[data-st-final] .st-referenzen__liste li { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); }
   .st[data-st-final] .st-referenzen__liste li > p:last-child { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
   .st[data-st-final] .st-eignung { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .st[data-st-final] .st-angebotsliste li { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) auto; }
+  .st[data-st-final] .st-angebotsliste li { grid-template-columns: 2.25rem minmax(0, 14rem) minmax(0, 1fr) auto; gap: var(--s0) var(--s3); }
+  .st[data-st-final] .st-angebotsliste__preis,
+  .st[data-st-final] .st-angebotsliste .st-link { grid-column: auto; }
 }
 @media (min-width: 1024px) {
   .st[data-st-final] .st-belege { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); padding-top: var(--s3); }
@@ -1415,10 +1452,11 @@
      davon ein. Das Portrait sitzt in der rechten Spalte darueber, oben
      buendig mit der H1 und rechts buendig mit dem Preis. */
   .st[data-st-final] .st-hero--messflaeche .st-inhalt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22%); column-gap: var(--s4); align-items: start; }
+  .st[data-st-final] .st-hero--messflaeche .st-hero__h1 { max-inline-size: min(100%, 74%); }
   .st[data-st-final] .st-hero--messflaeche .st-hero__kopfzeile { grid-column: 1 / -1; grid-row: 1; }
   .st[data-st-final] .st-hero--messflaeche .st-hero__titel { grid-column: 1 / -1; grid-row: 2; }
   .st[data-st-final] .st-hero--messflaeche .st-hero__meta { position: relative; z-index: 1; grid-column: 2; grid-row: 2; display: flex; flex-direction: column; align-items: stretch; gap: var(--s1); margin: .35em 0 0; }
-  .st[data-st-final] .st-hero--messflaeche .st-hero__portrait { width: 100%; height: auto; }
+  .st[data-st-final] .st-hero--messflaeche .st-hero__portrait { width: 100%; height: auto; border: 1px solid var(--haar); }
   .st[data-st-final] .st-hero--messflaeche .st-hero__person { font-size: .82rem; }
   .st[data-st-final] .st-hero--messflaeche .st-hero__unten { grid-column: 1 / -1; grid-row: 3; }
   .st[data-st-final] .st-hero--messflaeche .st-belege { grid-column: 1 / -1; grid-row: 4; margin-top: calc(var(--s4) + var(--s1)); }
@@ -1510,9 +1548,13 @@
 .st-livegang__quelle { display: inline-flex; align-items: center; gap: var(--s0); color: var(--matt); }
 .st-livegang__quelle::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--stempel); }
 .st-livegang__stationen { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); list-style: none; margin: var(--s4) 0 0; padding: 0; }
-/* Linie vom ersten bis zum fuenften Punkt: vier von fuenf Spalten. */
-.st-livegang__stationen::before { content: ""; position: absolute; left: 5.5px; top: 4.5px; width: 80%; height: 2px; background: var(--stempel); }
+/* Linie vom ersten bis zum fuenften Punkt: praezise zwischen Punktmitten. */
+.st-livegang__stationen::before { content: ""; position: absolute; left: 5.5px; right: calc(20% - 5.5px); top: 4.5px; height: 2px; background: var(--stempel); }
 .st-livegang__station { position: relative; min-width: 0; padding-right: var(--s2); }
+@media (min-width: 768px) {
+  .st-livegang__station + .st-livegang__station { padding-left: var(--s2); border-left: 1px solid color-mix(in srgb, var(--haar) 65%, transparent); }
+  .st-livegang__stationen::before { right: calc(20% - var(--s2) - 5.5px); }
+}
 .st-livegang__punkt { position: relative; display: block; width: 11px; height: 11px; border-radius: 50%; background: var(--stempel); }
 .st-livegang__station--sie .st-livegang__punkt { box-shadow: 0 0 0 4px color-mix(in srgb, var(--stempel) 18%, transparent), 0 0 22px 2px color-mix(in srgb, var(--stempel) 55%, transparent); }
 .st .st-livegang__name { display: flex; align-items: baseline; gap: var(--s0); margin: var(--s2) 0 0; font-family: var(--serif-display); font-size: clamp(1.0625rem, 1.4vw, 1.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; color: var(--tinte); }

@@ -186,14 +186,32 @@
 
 .cro-offer-page .symptome {
   list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--s2);
   margin: var(--s3) 0 0;
   padding: 0;
-  border-top: 1px solid var(--haar);
+  border-top: 0;
+  counter-reset: symptom;
 }
 
 .cro-offer-page .symptome li {
-  padding-block: var(--s2);
-  border-bottom: 1px solid var(--haar);
+  padding: var(--s2);
+  background: var(--zone);
+  border: 1px solid var(--haar);
+  border-top: 2px solid var(--tinte);
+  counter-increment: symptom;
+}
+
+.cro-offer-page .symptome li::before {
+  content: "0" counter(symptom);
+  display: block;
+  margin-bottom: var(--s1);
+  font-family: var(--mono);
+  font-size: var(--mono-s);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--stempel);
 }
 
 /* ══ 2 Strecke: 2×3-Pipeline, drei Stationen hinter Formular ══
@@ -230,6 +248,7 @@
 }
 
 .cro-offer-page .station {
+  position: relative;
   min-width: 0;
   padding: var(--s2);
   border-bottom: 1px solid var(--haar);
@@ -256,8 +275,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--zone);
   border: 1px solid var(--haar);
   color: var(--grau);
   flex-shrink: 0;
@@ -291,22 +311,31 @@
 .cro-offer-page .station.hinten .n { color: var(--stempel); }
 
 .cro-offer-page .station.hinten .station-icon {
+  background: color-mix(in srgb, var(--stempel) 12%, var(--papier));
   border-color: color-mix(in srgb, var(--stempel) 35%, var(--haar));
   color: var(--stempel);
 }
 
 .cro-offer-page .formkante {
-  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  height: auto;
+  margin-block: var(--s2);
+  background: transparent;
+}
+
+.cro-offer-page .formkante::before,
+.cro-offer-page .formkante::after {
+  content: "";
+  flex: 1;
   height: 2px;
-  margin-top: var(--s4);
   background: var(--stempel);
 }
 
 .cro-offer-page .formkante span {
-  position: absolute;
-  bottom: var(--s1);
-  left: var(--s2);
-  padding-inline: var(--s0);
+  position: static;
+  padding: 0;
   font-family: var(--mono);
   font-size: var(--mono-s);
   letter-spacing: 0.1em;
@@ -314,7 +343,7 @@
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--stempel);
-  background: var(--papier);
+  background: transparent;
 }
 
 .cro-offer-page .strecke-fuss {
@@ -342,15 +371,31 @@
   .cro-offer-page .station:nth-child(3),
   .cro-offer-page .station:last-child { border-right: 0; }
 
+  .cro-offer-page .station:is(:nth-child(1), :nth-child(2), :nth-child(5), :nth-child(6))::after {
+    content: "→";
+    position: absolute;
+    right: calc(var(--s1) * -0.65);
+    top: var(--s3);
+    z-index: 1;
+    font-family: var(--mono);
+    font-size: var(--mono-m);
+    line-height: 1;
+    color: var(--matt);
+    background: var(--papier);
+  }
+
+  .cro-offer-page .station.hinten::after {
+    color: var(--stempel);
+    background: color-mix(in srgb, var(--stempel) 7%, var(--papier));
+  }
+
   .cro-offer-page .formkante {
     grid-column: 1 / -1;
-    margin-top: var(--s3);
+    margin-block: var(--s1);
   }
 
   .cro-offer-page .formkante span {
-    left: 0;
-    bottom: var(--s0);
-    padding: 0 var(--s1) 0 0;
+    padding: 0;
   }
 }
 
@@ -443,6 +488,12 @@
 
 /* ══ 4 Danach: Preiszeilen ════════════════════════════════════ */
 
+.cro-offer-page #danach {
+  background: var(--zone);
+  box-shadow: 0 0 0 100vmax var(--zone);
+  clip-path: inset(0 -100vmax);
+}
+
 .cro-offer-page .preise { margin-top: var(--s3); }
 
 .cro-offer-page .preise th,
@@ -473,6 +524,18 @@
 /* ══ 5 Beleg: Kosten pro Anfrage vorher und nachher ═══════════ */
 
 .cro-offer-page #beleg .protokoll.posten { margin-top: var(--s2); }
+
+.cro-offer-page .cro-beleg-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2) var(--s3);
+  margin-top: var(--s3);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--haar);
+}
+
+.cro-offer-page .cro-beleg-aktionen p { margin: 0; }
 
 .cro-offer-page .fall-grenze {
   margin-top: var(--s2);
@@ -511,6 +574,16 @@
 }
 
 /* ══ Abschluss: direkter Weg ══════════════════════════════════ */
+
+.cro-offer-page .abschluss .tafel {
+  border: 1px solid var(--haar);
+  border-top: 2px solid var(--stempel);
+}
+
+.cro-offer-page .abschluss .tafel .mono {
+  color: var(--stempel);
+  margin-bottom: var(--s1);
+}
 
 .cro-offer-page .direkt {
   display: flex;

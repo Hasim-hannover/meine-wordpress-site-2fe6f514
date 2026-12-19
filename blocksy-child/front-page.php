@@ -489,8 +489,10 @@ get_header();
 					</ol>
 					<a class="st-link st-link--stark" href="<?php echo esc_url( $e3_case_url ); ?>" data-track-action="home_work_system_case" data-track-category="proof" data-track-section="beweis">Den Fall mit allen Zahlen lesen <span aria-hidden="true">→</span></a>
 					<?php // Solarbetriebe zuerst in den eigenen Weg; die Anfragestrecke bleibt der Weg für andere Branchen. ?>
-					<p><a class="st-link st-link--stark" href="<?php echo esc_url( $routes['marketcheck'] ); ?>" data-track-action="home_work_marktcheck" data-track-category="navigation" data-track-section="beweis">Solar- oder Wärmepumpenbetrieb? Zum kostenlosen Marktcheck <span aria-hidden="true">→</span></a></p>
-					<p><a class="st-link" href="#angebot-anfragestrecke" data-track-action="home_work_anfragestrecke" data-track-category="navigation" data-track-section="beweis">Anfragestrecke für andere Branchen ab <?php echo esc_html( $strecke_price ); ?> <span aria-hidden="true">→</span></a></p>
+					<div class="st-fall__abzweige">
+						<a class="st-link st-link--stark" href="<?php echo esc_url( $routes['marketcheck'] ); ?>" data-track-action="home_work_marktcheck" data-track-category="navigation" data-track-section="beweis">Solar- oder Wärmepumpenbetrieb? Zum kostenlosen Marktcheck <span aria-hidden="true">→</span></a>
+						<a class="st-link" href="#angebot-anfragestrecke" data-track-action="home_work_anfragestrecke" data-track-category="navigation" data-track-section="beweis">Anfragestrecke für andere Branchen ab <?php echo esc_html( $strecke_price ); ?> <span aria-hidden="true">→</span></a>
+					</div>
 				</div>
 				<figure class="st-messtafel tafel" aria-labelledby="messtafel-h" data-st-messtafel>
 					<div class="st-messtafel__kopf"><p class="st-klein-label" id="messtafel-h">Messwerte · Kosten pro Anfrage</p><span class="st-klein-label">maßstäblich</span></div>
